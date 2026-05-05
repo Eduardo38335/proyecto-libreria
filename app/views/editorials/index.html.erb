@@ -1,0 +1,16 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Editorials" %>
+
+<h1>Editorials</h1>
+
+<div id="editorials">
+  <% @editorials.each do |editorial| %>
+    <%= render editorial %>
+    <p>
+      <%= link_to "Show this editorial", editorial %>
+    </p>
+  <% end %>
+</div>
+
+<%= link_to "New editorial", new_editorial_path %>

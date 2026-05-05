@@ -1,0 +1,10 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @editorial %>
+
+<div>
+  <%= link_to "Edit this editorial", edit_editorial_path(@editorial) %> |
+  <%= link_to "Back to editorials", editorials_path %>
+
+  <%= button_to "Destroy this editorial", @editorial, method: :delete %>
+</div>

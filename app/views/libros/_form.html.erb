@@ -1,0 +1,55 @@
+<%= form_with(model: libro) do |form| %>
+  <% if libro.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(libro.errors.count, "error") %> prohibited this libro from being saved:</h2>
+
+      <ul>
+        <% libro.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :titulo, style: "display: block" %>
+    <%= form.text_field :titulo %>
+  </div>
+
+  <div>
+    <%= form.label :isbn, style: "display: block" %>
+    <%= form.text_field :isbn %>
+  </div>
+
+  <div>
+    <%= form.label :fecha_publicacion, style: "display: block" %>
+    <%= form.date_field :fecha_publicacion %>
+  </div>
+
+  <div>
+    <%= form.label :precio, style: "display: block" %>
+    <%= form.text_field :precio %>
+  </div>
+
+<div class="field">
+    <%= form.label :autor_id, "Autor del Libro" %>
+    <select name="libro[autor_id]" id="libro_autor_id" onchange="if(this.value === 'nuevo') window.location.href='/autors/new';">
+      <option value="">Seleccione un autor...</option>
+      <%= options_from_collection_for_select(Autor.all, :id, :nombre_completo, form.object.autor_id) %>
+      <option value="nuevo" style="font-weight: bold; color: blue;">➕ Agregar nuevo autor...</option>
+    </select>
+  </div>
+
+  <div class="field">
+    <%= form.label :editorial_id, "Editorial" %>
+    <select name="libro[editorial_id]" id="libro_editorial_id" onchange="if(this.value === 'nuevo') window.location.href='/editorials/new';">
+      <option value="">Seleccione una editorial...</option>
+      <%= options_from_collection_for_select(Editorial.all, :id, :nombre, form.object.editorial_id) %>
+      <option value="nuevo" style="font-weight: bold; color: blue;">➕ Agregar nueva editorial...</option>
+    </select>
+  </div>
+  
+  <div>
+    <%= form.submit %>
+  </div>
+<% end %>
